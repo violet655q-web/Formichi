@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✦ Untuk Michi ✦</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #080810;
+            --dark: #0d0d1a;
+            --panel-bg: #f5f0e8;
+            --panel-dark: #1a1a2e;
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --gold: #d4a843;
+            --cream: #f0e6d3;
+            --purple: #2d1b69;
+            --ink: #1a0a0a;
+            --border: 3px solid #1a0a0a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--black);
+            font-family: 'Noto Serif', serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .cursor {
+            width: 16px;
+            height: 16px;
+            background: var(--red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: all 0.15s ease;
+            opacity: 0.6;
+        }
+
+        /* Sparkle trail */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9997;
+            font-size: 12px;
+            animation: sparkle-fade 0.8s ease forwards;
+        }
+
+        @keyframes sparkle-fade {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+        }
+
+        /* Main container */
+        .page-wrapper {
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Background */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://files.catbox.moe/980wpu.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: 0;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(8, 8, 16, 0.85) 0%,
+                rgba(13, 13, 26, 0.75) 50%,
+                rgba(45, 27, 105, 0.6) 100%
+            );
+            z-index: 1;
+        }
+
+        /* Halftone overlay */
+        .halftone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+
+        /* Main content */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Opening title */
+        .opening {
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+        }
+
+        .opening-label {
+            font-family: 'Cinzel', serif;
+            color: var(--red);
+            font-size: 11px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .opening-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(48px, 10vw, 100px);
+            color: var(--cream);
+            line-height: 1;
+            text-shadow: 
+                0 0 30px rgba(192, 57, 43, 0.5),
+                0 0 60px rgba(192, 57, 43, 0.2),
+                4px 4px 0 var(--ink);
+            position: relative;
+            animation: title-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes title-pulse {
+            0%, 100% { text-shadow: 0 0 30px rgba(192,57,43,0.5), 0 0 60px rgba(192,57,43,0.2), 4px 4px 0 var(--ink); }
+            50% { text-shadow: 0 0 50px rgba(192,57,43,0.8), 0 0 100px rgba(192,57,43,0.4), 4px 4px 0 var(--ink); }
+        }
+
+        .opening-sub {
+            font-family: 'Dancing Script', cursive;
+            color: var(--gold);
+            font-size: 24px;
+            margin-top: 16px;
+            display: block;
+        }
+
+        .opening-deco {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 30px;
+            color: var(--red);
+            font-size: 18px;
+        }
+
+        .deco-line {
+            height: 1px;
+            width: 100px;
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+        }
+
+        /* MANGA PANELS */
+        .panels-grid {
+            display: grid;
+            gap: 4px;
+            margin: 20px 0;
+        }
+
+        /* Panel styles */
+        .panel {
+            position: relative;
+            background: var(--cream);
+            border: 3px solid var(--ink);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 70%, rgba(192,57,43,0.1) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .panel:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(192, 57, 43, 0.4), 8px 8px 0 var(--ink);
+            z-index: 5;
+        }
+
+        .panel.dark {
+            background: var(--panel-dark);
+        }
+
+        .panel.revealed {
+            animation: panel-reveal 0.5s ease forwards;
+        }
+
+        @keyframes panel-reveal {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Panel number */
+        .panel-num {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            color: rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            z-index: 3;
+        }
+
+        .panel.dark .panel-num {
+            color: rgba(255,255,255,0.2);
+        }
+
+        /* Panel inner content */
+        .panel-inner {
+            padding: 30px 24px;
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Speed lines background */
+        .speed-lines {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200%;
+            height: 200%;
+            background: 
+                repeating-conic-gradient(
+                    from 0deg at 50% 50%,
+                    rgba(192,57,43,0.05) 0deg 2deg,
+                    transparent 2deg 4deg
+                );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Caption box */
+        .caption {
+            background: var(--ink);
+            color: var(--cream);
+            padding: 6px 14px;
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 16px;
+            align-self: flex-start;
+        }
+
+        .panel.dark .caption {
+            background: var(--cream);
+            color: var(--ink);
+        }
+
+        /* Main panel text */
+        .panel-text {
+            font-family: 'Noto Serif', serif;
+            font-size: clamp(16px, 2.5vw, 24px);
+            line-height: 1.6;
+            color: var(--ink);
+        }
+
+        .panel.dark .panel-text {
+            color: var(--cream);
+        }
+
+        .panel-text em {
+            font-style: italic;
+            color: var(--red);
+        }
+
+        /* Big dramatic text */
+        .panel-headline {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(28px, 5vw, 52px);
+            color: var(--ink);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .panel.dark .panel-headline {
+            color: var(--cream);
+        }
+
+        .red-text {
+            color: var(--red);
+        }
+
+        /* Sound effect text */
+        .sfx {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(36px, 8vw, 80px);
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 3px var(--red);
+            text-stroke: 3px var(--red);
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Speech bubble */
+        .speech-bubble {
+            background: white;
+            border: 3px solid var(--ink);
+            border-radius: 20px;
+            padding: 16px 20px;
+            position: relative;
+            margin: 12px 0;
+            font-family: 'Noto Serif', serif;
+            font-size: 15px;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 30px;
+            width: 20px;
+            height: 16px;
+            background: white;
+            border-right: 3px solid var(--ink);
+            border-bottom: 3px solid var(--ink);
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+        }
+
+        /* Thought bubble */
+        .thought {
+            background: rgba(255,255,255,0.15);
+            border: 2px dashed rgba(255,255,255,0.4);
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            color: var(--cream);
+            font-style: italic;
+            margin: 10px 0;
+        }
+
+        /* Layout variations */
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+        }
+
+        .row-3 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4px;
+        }
+
+        .row-3-rev {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4px;
+        }
+
+        /* Heights */
+        .h-sm { min-height: 200px; }
+        .h-md { min-height: 300px; }
+        .h-lg { min-height: 400px; }
+        .h-xl { min-height: 500px; }
+
+        /* Decorative corner elements */
+        .corner-deco {
+            position: absolute;
+            z-index: 3;
+        }
+
+        .corner-deco.tl { top: 10px; left: 10px; }
+        .corner-deco.tr { top: 10px; right: 10px; }
+        .corner-deco.bl { bottom: 10px; left: 10px; }
+        .corner-deco.br { bottom: 10px; right: 10px; }
+
+        /* Shine/glint element */
+        .panel-shine {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 60px;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(20deg);
+            transition: left 0.6s ease;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .panel:hover .panel-shine {
+            left: 150%;
+        }
+
+        /* Floating hearts */
+        .float-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9996;
+            animation: float-up 3s ease-out forwards;
+            font-size: 16px;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-200px) rotate(45deg); opacity: 0; }
+        }
+
+        /* Ink drop effect on click */
+        .ink-drop {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9995;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(192,57,43,0.6) 0%, transparent 70%);
+            animation: ink-expand 0.8s ease-out forwards;
+        }
+
+        @keyframes ink-expand {
+            from { transform: scale(0); opacity: 1; }
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* AUDIO PLAYER */
+        .audio-player-wrapper {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+
+        .audio-player {
+            background: rgba(8, 8, 16, 0.95);
+            border: 2px solid var(--red);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 30px rgba(192, 57, 43, 0.3), 0 20px 40px rgba(0,0,0,0.5);
+            min-width: 280px;
+            transition: transform 0.3s ease;
+        }
+
+        .audio-player:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px rgba(192, 57, 43, 0.5), 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Spinning disc */
+        .disc {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle at 50% 50%, #1a0a0a 20%, transparent 20%),
+                conic-gradient(
+                    from 0deg,
+                    #2d0a0a, #1a0a0a, #3d1515, #1a0a0a, #2d0a0a
+                );
+            border: 3px solid var(--red);
+            position: relative;
+            flex-shrink: 0;
+            transition: animation 0.3s;
+        }
+
+        .disc.playing {
+            animation: spin 4s linear infinite;
+        }
+
+        .disc::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--red);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(192, 57, 43, 0.8);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-title {
+            font-family: 'Cinzel', serif;
+            color: var(--cream);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .player-subtitle {
+            font-family: 'Dancing Script', cursive;
+            color: var(--red);
+            font-size: 16px;
+        }
+
+        /* Progress bar */
+        .player-progress {
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-top: 10px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .player-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--red), var(--gold));
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Equalizer bars */
+        .eq-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 24px;
+        }
+
+        .eq-bar {
+            width: 3px;
+            background: var(--red);
+            border-radius: 2px;
+            animation: eq-dance 0.8s ease-in-out infinite alternate;
+        }
+
+        .eq-bar:nth-child(1) { animation-delay: 0s; }
+        .eq-bar:nth-child(2) { animation-delay: 0.1s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.05s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.15s; }
+
+        @keyframes eq-dance {
+            from { height: 4px; }
+            to { height: 24px; }
+        }
+
+        .eq-bars.paused .eq-bar {
+            animation-play-state: paused;
+            height: 4px;
+        }
+
+        /* Play button */
+        .play-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--red);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 15px rgba(192,57,43,0.4);
+        }
+
+        .play-btn:hover {
+            background: var(--red-light);
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(192,57,43,0.6);
+        }
+
+        /* Final panel special */
+        .finale-panel {
+            background: linear-gradient(135deg, var(--panel-dark), #2d1b69);
+            border: 4px solid var(--red);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .finale-text {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(20px, 4vw, 40px);
+            color: var(--cream);
+            line-height: 1.4;
+            position: relative;
+            z-index: 2;
+        }
+
+        .finale-name {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(40px, 8vw, 80px);
+            color: var(--red);
+            display: block;
+            text-shadow: 0 0 40px rgba(192,57,43,0.5);
+            animation: name-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes name-glow {
+            0%, 100% { text-shadow: 0 0 40px rgba(192,57,43,0.5), 4px 4px 0 rgba(0,0,0,0.5); }
+            50% { text-shadow: 0 0 80px rgba(192,57,43,0.9), 4px 4px 0 rgba(0,0,0,0.5); }
+        }
+
+        .finale-deco {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 90%;
+            border: 1px solid rgba(192,57,43,0.2);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Ambient floating particles */
+        .particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            animation: particle-float linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes particle-float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-20px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .row-2, .row-3, .row-3-rev {
+                grid-template-columns: 1fr;
+            }
+            .audio-player {
+                min-width: 240px;
+                right: 16px;
+                bottom: 16px;
+            }
+        }
+
+        /* Entrance animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Panel ink border effect */
+        .panel::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 3px solid var(--ink);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Glitch effect */
+        .glitch {
+            position: relative;
+        }
+
+        .glitch:hover::before,
+        .glitch:hover::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        .glitch:hover::before {
+            color: #c0392b;
+            animation: glitch-before 0.3s linear infinite;
+        }
+
+        .glitch:hover::after {
+            color: #3498db;
+            animation: glitch-after 0.3s linear infinite;
+        }
+
+        @keyframes glitch-before {
+            0% { clip-path: inset(0 0 95% 0); transform: translateX(-3px); }
+            20% { clip-path: inset(30% 0 50% 0); transform: translateX(3px); }
+            40% { clip-path: inset(60% 0 20% 0); transform: translateX(-2px); }
+            60% { clip-path: inset(80% 0 5% 0); transform: translateX(2px); }
+            80% { clip-path: inset(10% 0 80% 0); transform: translateX(-3px); }
+            100% { clip-path: inset(50% 0 40% 0); transform: translateX(3px); }
+        }
+
+        @keyframes glitch-after {
+            0% { clip-path: inset(50% 0 30% 0); transform: translateX(3px); }
+            20% { clip-path: inset(10% 0 70% 0); transform: translateX(-3px); }
+            40% { clip-path: inset(80% 0 5% 0); transform: translateX(2px); }
+            60% { clip-path: inset(5% 0 90% 0); transform: translateX(-2px); }
+            80% { clip-path: inset(40% 0 40% 0); transform: translateX(3px); }
+            100% { clip-path: inset(70% 0 20% 0); transform: translateX(-3px); }
+        }
+
+        .click-hint {
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: rgba(192,57,43,0.6);
+            text-transform: uppercase;
+            text-align: center;
+            padding: 20px;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.2; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-layer"></div>
+<div class="bg-overlay"></div>
+<div class="halftone"></div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Ambient particles -->
+<div class="particle-container" id="particles"></div>
+
+<!-- Audio element -->
+<audio id="bgAudio" loop>
+    <source src="https://files.catbox.moe/0pp2ax.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Custom Audio Player -->
+<div class="audio-player-wrapper">
+    <div class="audio-player">
+        <div class="disc" id="disc"></div>
+        <div class="player-info">
+            <div class="player-title">Now Playing</div>
+            <div class="player-subtitle">Untuk Michi ♡</div>
+            <div class="player-progress" id="progressBar">
+                <div class="player-progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div class="eq-bars paused" id="eqBars">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+            <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrapper">
+    <div class="main-content">
+
+        <!-- OPENING -->
+        <div class="opening fade-in">
+            <span class="opening-label">✦ Sebuah Pengakuan ✦</span>
+            <h1 class="opening-title glitch" data-text="MICHI">MICHI</h1>
+            <span class="opening-sub">Ada yang ingin aku katakan padamu...</span>
+            <div class="opening-deco">
+                <div class="deco-line"></div>
+                <span>❦</span>
+                <div class="deco-line"></div>
+            </div>
+        </div>
+
+        <!-- PANEL ROW 1: Full width -->
+        <div class="panels-grid fade-in" style="margin-top: 8px;">
+            <div class="panel dark h-md" onclick="triggerHearts(event)">
+                <div class="panel-shine"></div>
+                <div class="speed-lines"></div>
+                <span class="sfx" style="bottom: -10px; right: 20px; font-size: 80px;">ドキドキ</span>
+                <div class="panel-inner">
+                    <span class="panel-num">01</span>
+                    <span class="caption">Scene 01 — Mata yang Mengkhianati</span>
+                    <p class="panel-text" style="font-size: clamp(18px, 2.5vw, 26px);">
+                        Kau pikir aku tidak memperhatikan?<br><br>
+                        <em>Aku selalu memperhatikanmu.</em>
+                    </p>
+                    <div class="thought" style="margin-top: 20px;">
+                        Sejak kapan seseorang bisa sepagi itu mencuri perhatianku...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL ROW 2: 2 columns -->
+        <div class="row-2 fade-in" style="margin-top: 4px;">
+            <div class="panel h-lg" onclick="triggerHearts(event)">
+                <div class="panel-shine"></div>
+                <div class="panel-inner">
+                    <span class="panel-num">02</span>
+                    <span class="caption">Scene 02</span>
+                    <div class="panel-headline">
+                        Setiap tawa<br>
+                        <span class="red-text">kecilmu—</span>
+                    </div>
+                    <p class="panel-text" style="margin-top: 16px; font-size: 15px;">
+                        Setiap kali kau menggigit bibirmu saat berpikir. Cara matamu menyipit ketika kau tertawa sungguh-sungguh.
+                    </p>
+                    <p class="panel-text" style="margin-top: 12px; font-size: 15px; font-style: italic;">
+                        Bahkan itu sudah cukup membuatku hilang arah.
+                    </p>
+                </div>
+            </div>
+            <div class="panel dark h-lg" onclick="triggerHearts(event)">
+                <div class="panel-shine"></div>
+                <div class="speed-lines"></div>
+                <div class="panel-inner" style="justify-content: space-between;">
+                    <span class="panel-num">03</span>
+                    <div>
+                        <div class="speech-bubble" style="background:rgba(255,255,255,0.95);">
+                            "Hei— kamu baik-baik saja?"
+                        </div>
+                    </div>
+                    <div class="thought">
+                        Tidak. Sama sekali tidak.<br>Gara-gara kamu.
+                    </div>
+                    <span style="font-family:'Cinzel',serif; font-size:9px; color:rgba(255,255,255,0.3); letter-spacing:3px;">— TIDAK PERNAH KUKATAKAN —</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL ROW 3: wide + narrow -->
+        <div class="row-3 fade-in" style="margin-top: 4px;">
+            <div class="panel dark h-xl" onclick="triggerHearts(event)">
+                <div class="panel-shine"></div>
+                <div class="speed-lines"></div>
+                <span class="sfx" style="top: 20px; left: -10px; transform: rotate(-10deg); font-size: 100px; opacity: 0.08;">THUMP</span>
+                <div class="panel-inner">
+                    <span class="panel-num">04</span>
+                    <span class="caption">Scene 04 — Jarak yang Salah</span>
+                    <p class="panel-text" style="font-size: clamp(16px, 2vw, 22px); line-height: 1.8;">
+                        Ada yang <em>salah</em> dengan aku—
+                    </p>
+                    <br>
+                    <div class="panel-headline" style="color: var(--cream);">
+                        Karena satu-satunya<br>
+                        hal yang aku mau<br>
+                        adalah kamu.<br>
+                        <span style="color: var(--red);">Terus.</span><br>
+                        <span style="color: var(--red);">Di sini.</span>
+                    </div>
+                    <br>
+                    <div class="thought">
+                        Di sisiku. Selalu di sisiku.
+                    </div>
+                </div>
+            </div>
+            <div class="panel h-xl" style="display:flex;flex-direction:column;gap:4px;background:transparent;border:none;">
+                <div class="panel dark" style="flex:1;" onclick="triggerHearts(event)">
+                    <div class="panel-shine"></div>
+                    <div class="panel-inner" style="padding:20px 16px;">
+                        <span class="panel-num">05a</span>
+                        <p class="panel-text" style="font-size:13px; color:var(--cream);">
+                            Aku bukan tipe yang pandai merangkai kata—
+                        </p>
+                    </div>
+                </div>
+                <div class="panel" style="flex:2;" onclick="triggerHearts(event)">
+                    <div class="panel-shine"></div>
+                    <div class="panel-inner" style="padding:20px 16px;">
+                        <span class="panel-num">05b</span>
+                        <div class="panel-headline" style="font-size: clamp(20px, 3vw, 32px);">
+                            —tapi untuk<br>
+                            <span class="red-text">kamu,</span><br>
+                            aku mau coba.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL ROW 4: Full width dramatic -->
+        <div class="panels-grid fade-in" style="margin-top: 4px;">
+            <div class="panel h-lg" onclick="triggerHearts(event)">
+                <div class="panel-shine"></div>
+                <div class="speed-lines"></div>
+                <span class="sfx" style="top:50%; left:50%; transform:translate(-50%,-50%); font-size:clamp(40px,10vw,120px); opacity:0.07; white-space:nowrap;">MICHI</span>
+                <div class="panel-inner" style="align-items:center; text-align:center;">
+                    <span class="panel-num">06</span>
+                    <span class="caption" style="align-self:center; margin-bottom:24px;">Scene 06 — Pengakuan</span>
+                    <p class="panel-text" style="font-size: clamp(18px, 3vw, 30px); max-width: 600px; margin: 0 auto;">
+                        <em>"Michi."</em>
+                    </p>
+                    <div class="panel-headline" style="font-size: clamp(22px, 4vw, 46px); margin-top: 16px; text-align:center;">
+                        Aku suka kamu.<br>
+                        <span class="red-text">Dan aku bukan</span><br>
+                        tipe yang<br>
+                        mengatakannya<br>
+                        <span class="red-text">pelan-pelan.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL ROW 5: 3 small -->
+        <div class="row-2 fade-in" style="margin-top: 4px;">
+            <div class="panel dark h-md" onclick="triggerHearts(event)">
+                <div class="panel-shine"></div>
+                <div class="panel-inner">
+                    <span class="panel-num">07</span>
+                    <p class="panel-text" style="color:var(--cream); font-size: clamp(14px, 2vw, 18px);">
+                        Aku tidak butuh momen sempurna, tidak butuh skenario yang indah—
+                    </p>
+                    <div class="thought" style="margin-top: 16px;">
+                        Aku hanya butuh kamu tahu.
+                    </div>
+                </div>
+            </div>
+            <div class="panel h-md" onclick="triggerHearts(event)">
+                <div class="panel-shine"></div>
+                <div class="panel-inner" style="align-items:flex-end;">
+                    <span class="panel-num">08</span>
+                    <div class="speech-bubble" style="margin-bottom: 0;">
+                        "Jadi—<br>maukah kamu<br>jadi milikku?"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINALE PANEL -->
+        <div class="finale-panel fade-in" onclick="finaleBurst(event)">
+            <div class="panel-shine"></div>
+            <div class="finale-deco"></div>
+            <div class="speed-lines"></div>
+            <span class="sfx" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:200px; opacity:0.04; white-space:nowrap;">♡</span>
+            
+            <div class="finale-text" style="position:relative; z-index:2;">
+                <span class="opening-label" style="font-size:10px; display:block; margin-bottom:20px;">✦ Untukmu, Selalu ✦</span>
+                Karena di antara semua cerita yang pernah kubaca,<br>
+                <span style="font-family:'Dancing Script',cursive; font-size:clamp(20px,3vw,32px); color:var(--gold);">
+                    yang paling aku suka adalah cerita yang ada kamu di dalamnya.
+                </span>
+                <br><br>
+                <span class="finale-name">MICHI ♡</span>
+                <br>
+                <span style="font-family:'Dancing Script',cursive; font-size:clamp(16px,2.5vw,24px); color:rgba(240,230,211,0.7);">
+                    dari seseorang yang sudah lama diam, terlalu lama.
+                </span>
+            </div>
+            <p class="click-hint" style="margin-top:30px;">✦ klik untuk cinta lebih banyak ✦</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // === CURSOR ===
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursor-ring');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursor.style.left = mouseX + 'px';
+        cursor.style.top = mouseY + 'px';
+        
+        // Sparkle trail
+        if (Math.random() > 0.7) createSparkle(mouseX, mouseY);
+    });
+
+    // Smooth cursor ring
+    function animateCursor() {
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+        cursorRing.style.left = ringX + 'px';
+        cursorRing.style.top = ringY + 'px';
+        requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    cursor.style.display = 'block';
+    document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
+    document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
+
+    // === SPARKLE TRAIL ===
+    const sparkleChars = ['✦', '♡', '✧', '❋', '⋆', '✿', '❤'];
+    function createSparkle(x, y) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+        s.style.left = x + 'px';
+        s.style.top = y + 'px';
+        s.style.color = Math.random() > 0.5 ? '#c0392b' : '#d4a843';
+        s.style.fontSize = (8 + Math.random() * 10) + 'px';
+        const dx = (Math.random() - 0.5) * 60;
+        const dy = -20 - Math.random() * 40;
+        s.style.setProperty('--dx', dx + 'px');
+        s.style.setProperty('--dy', dy + 'px');
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+    }
+
+    // === HEARTS ON CLICK ===
+    function triggerHearts(e) {
+        for (let i = 0; i < 8; i++) {
+            const h = document.createElement('div');
+            h.className = 'float-heart';
+            h.textContent = Math.random() > 0.5 ? '♡' : '❤';
+            h.style.left = e.clientX + (Math.random() - 0.5) * 80 + 'px';
+            h.style.top = e.clientY + 'px';
+            h.style.color = Math.random() > 0.5 ? '#c0392b' : '#d4a843';
+            h.style.fontSize = (10 + Math.random() * 20) + 'px';
+            h.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 3000);
+        }
+        
+        // Ink drop
+        const ink = document.createElement('div');
+        ink.className = 'ink-drop';
+        ink.style.left = e.clientX + 'px';
+        ink.style.top = e.clientY + 'px';
+        ink.style.width = '60px';
+        ink.style.height = '60px';
+        ink.style.marginLeft = '-30px';
+        ink.style.marginTop = '-30px';
+        document.body.appendChild(ink);
+        setTimeout(() => ink.remove(), 800);
+    }
+
+    // === FINALE BURST ===
+    function finaleBurst(e) {
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const h = document.createElement('div');
+                h.className = 'float-heart';
+                h.textContent = ['♡', '❤', '✦', '✧', '❋'][Math.floor(Math.random() * 5)];
+                h.style.left = (Math.random() * window.innerWidth) + 'px';
+                h.style.top = window.innerHeight + 'px';
+                h.style.color = Math.random() > 0.5 ? '#c0392b' : '#d4a843';
+                h.style.fontSize = (12 + Math.random() * 24) + 'px';
+                h.style.animationDuration = (2 + Math.random() * 3) + 's';
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 5000);
+            }, i * 100);
+        }
+    }
+
+    // === AMBIENT PARTICLES ===
+    function createParticles() {
+        const container = document.getElementById('particles');
+        const chars = ['✦', '❋', '⋆', '·', '∘'];
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = chars[Math.floor(Math.random() * chars.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.color = Math.random() > 0.5 ? 'rgba(192,57,43,0.5)' : 'rgba(212,168,67,0.5)';
+            p.style.fontSize = (8 + Math.random() * 12) + 'px';
+            const dur = 8 + Math.random() * 12;
+            p.style.animationDuration = dur + 's';
+            p.style.animationDelay = Math.random() * dur + 's';
+            container.appendChild(p);
+        }
+    }
+    createParticles();
+
+    // === AUDIO PLAYER ===
+    const audio = document.getElementById('bgAudio');
+    const disc = document.getElementById('disc');
+    const playBtn = document.getElementById('playBtn');
+    const eqBars = document.getElementById('eqBars');
+    const progressFill = document.getElementById('progressFill');
+    const progressBar = document.getElementById('progressBar');
+    let isPlaying = false;
+
+    function togglePlay() {
+        if (isPlaying) {
+            audio.pause();
+            disc.classList.remove('playing');
+            playBtn.textContent = '▶';
+            eqBars.classList.add('paused');
+            isPlaying = false;
+        } else {
+            audio.play().then(() => {
+                disc.classList.add('playing');
+                playBtn.textContent = '⏸';
+                eqBars.classList.remove('paused');
+                isPlaying = true;
+            }).catch(() => {});
+        }
+    }
+
+    audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+            const pct = (audio.currentTime / audio.duration) * 100;
+            progressFill.style.width = pct + '%';
+        }
+    });
+
+    progressBar.addEventListener('click', (e) => {
+        const rect = progressBar.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = pct * audio.duration;
+    });
+
+    // Auto-play attempt
+    setTimeout(() => {
+        audio.play().then(() => {
+            disc.classList.add('playing');
+            playBtn.textContent = '⏸';
+            eqBars.classList.remove('paused');
+            isPlaying = true;
+        }).catch(() => {});
+    }, 1000);
+
+    // === SCROLL REVEAL ===
+    const fadeEls = document.querySelectorAll('.fade-in');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, i * 150);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // === PANEL HOVER SOUND EFFECT (visual) ===
+    document.querySelectorAll('.panel').forEach(panel => {
+        panel.addEventListener('mouseenter', () => {
+            panel.style.zIndex = '5';
+        });
+        panel.addEventListener('mouseleave', () => {
+            panel.style.zIndex = '';
+        });
+    });
+
+    // === KEYBOARD: Press space to toggle music ===
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+            e.preventDefault();
+            togglePlay();
+        }
+    });
+</script>
+
+</body>
+</html>
